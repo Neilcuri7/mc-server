@@ -1,0 +1,82 @@
+{ config, lib, pkgs, ... }:
+
+let
+  # Only include .jar files from ../../../mods so no stray files enter the Nix store
+  serverMods = lib.cleanSourceWith {
+    src = ../../../mods;
+    filter = path: type:
+      type == "directory" || lib.hasSuffix ".jar" path;
+  };
+
+  # Aikar's G1GC flags tuned for 4G-5G heap on Core i3 + 8 GB DDR3
+  aikarFlags = lib.concatStringsSep " " [
+    "-Xms4G"
+    "-Xmx5G"
+    "-XX:+UseG1GC"
+    "-XX:+ParallelRefProcEnabled"
+    "-XX:MaxGCPauseMillis=200"
+    "-XX:+UnlockExperimentalVMOptions"
+    "-XX:+DisableExplicitGC"
+    "-XX:+AlwaysPreTouch"
+    "-XX:G1NewSizePercent=30"
+    "-XX:G1MaxNewSizePercent=40"
+    "-XX:G1HeapRegionSize=8M"
+    "-XX:G1ReservePercent=20"
+    "-XX:G1HeapWastePercent=5"
+    "-XX:G1MixedGCCountTarget=4"
+    "-XX:InitiatingHeapOccupancyPercent=15"
+    "-XX:G1MixedGCLiveThresholdPercent=90"
+    "-XX:G1RSetUpdatingPauseTimePercent=5"
+    "-XX:SurvivorRatio=32"
+    "-XX:+PerfDisableSharedMem"
+    "-XX:MaxTenuringThreshold=1"
+  ];
+in
+{
+  services.minecraft-servers = {
+    enable = true;
+    eula = true;
+    # Firewall is managed strictly on tailscale0 in services/tailscale.nix
+    openFirewall = false;
+    dataDir = "/srv/minecraft";
+
+    servers.survival = {
+      enable = true;
+      autoStart = true;
+      package = pkgs.fabricServers.fabric-1_20_1;
+      jvmOpts = aikarFlags;
+
+      # Declarative server-side mods (client-only mods excluded)
+      symlinks = {
+        mods = serverMods;
+      };
+
+      serverProperties = {
+        server-port = 25565;
+        motd = "Minecraft 1.20.1 Fabric - Self-Hosted NixOS";
+        max-players = 10;
+        difficulty = "normal";
+        gamemode = "survival";
+
+        # Mixed premium + non-premium players (safe because Tailscale-only + whitelist)
+        online-mode = false;
+        white-list = true;
+        enforce-whitelist = true;
+
+        # Tuned for Core i3 + Terralith / Towns & Towers / Ice & Fire
+        view-distance = 8;
+        simulation-distance = 6;
+        spawn-protection = 0;
+
+        # Local-only RCON (password should be managed via sops-nix; never commit secrets)
+        enable-rcon = true;
+        "rcon.port" = 25575;
+      };
+
+      # Add your friends' exact Minecraft usernames here:
+      # whitelist = {
+      #   YourUsername = "00000000-0000-0000-0000-000000000000";
+      # };
+    };
+  };
+}

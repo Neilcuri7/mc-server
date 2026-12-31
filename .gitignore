@@ -1,0 +1,11 @@
+# NixOS build results
+result
+result-*
+
+# Keep local guide out of GitHub
+README.md
+
+# Editor / OS junk
+.DS_Store
+*.swp
+*~
