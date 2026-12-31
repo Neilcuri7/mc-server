@@ -30,14 +30,15 @@
     };
   };
 
-  # Hardened SSH (key-only, no root, no forwarding, strict auth limits)
+  # Hardened SSH (no root, restricted user, strict auth limits)
+  # Set PasswordAuthentication/KbdInteractiveAuthentication to false once SSH keys are installed
   services.openssh = {
     enable = true;
     settings = {
-      PasswordAuthentication = false;
-      KbdInteractiveAuthentication = false;
+      PasswordAuthentication = true;
+      KbdInteractiveAuthentication = true;
       PermitRootLogin = "no";
-      AllowUsers = [ "admin" ];
+      AllowUsers = [ "hina" ];
       MaxAuthTries = 3;
       X11Forwarding = false;
       AllowAgentForwarding = false;

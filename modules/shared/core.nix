@@ -25,8 +25,8 @@
   time.timeZone = "America/Lima";
   i18n.defaultLocale = "en_US.UTF-8";
 
-  # Minimal admin user (add your SSH public key before deploying)
-  users.users.admin = {
+  # Minimal admin user (add your SSH public key before disabling PasswordAuthentication)
+  users.users.hina = {
     isNormalUser = true;
     extraGroups = [ "wheel" ];
     openssh.authorizedKeys.keys = [
