@@ -6,6 +6,12 @@ let
     runtimeInputs = with pkgs; [ coreutils findutils gnutar zstd unzip systemd ];
     text = builtins.readFile ../../scripts/mc-import-world.sh;
   };
+
+  mcResetWorld = pkgs.writeShellApplication {
+    name = "mc-reset-world";
+    runtimeInputs = with pkgs; [ coreutils systemd ];
+    text = builtins.readFile ../../scripts/mc-reset-world.sh;
+  };
 in
 {
   imports = [
@@ -30,7 +36,7 @@ in
     # remoteTarget = "rylai@haimiya:/mnt/storage/backups/minecraft";
   };
 
-  environment.systemPackages = [ mcImportWorld ];
+  environment.systemPackages = [ mcImportWorld mcResetWorld ];
 
   system.stateVersion = "24.11";
 }
