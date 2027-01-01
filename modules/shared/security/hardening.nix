@@ -42,7 +42,8 @@
       MaxAuthTries = 3;
       X11Forwarding = false;
       AllowAgentForwarding = false;
-      AllowTcpForwarding = false;
+      # Required by Antigravity / remote IDE SSH tunneling
+      AllowTcpForwarding = "yes";
     };
   };
 
