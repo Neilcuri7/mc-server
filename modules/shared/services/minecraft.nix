@@ -60,6 +60,7 @@ in
 
         # Mixed premium + non-premium players (protected by Tailscale private network)
         online-mode = false;
+        enforce-secure-profile = false;
         white-list = false;
         enforce-whitelist = false;
 
