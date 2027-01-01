@@ -18,6 +18,9 @@
         22    # SSH administration
         25565 # Minecraft Java server
       ];
+      allowedUDPPorts = [
+        24454 # Simple Voice Chat proximity voice
+      ];
     };
   };
 }

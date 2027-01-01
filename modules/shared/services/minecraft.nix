@@ -53,10 +53,11 @@ in
 
       serverProperties = {
         server-port = 25565;
-        motd = "Minecraft 1.20.1 Fabric - Self-Hosted NixOS";
+        motd = "Zombie Apocalypse 1.20.1 Fabric - Self-Hosted NixOS";
         max-players = 10;
         difficulty = "normal";
         gamemode = "survival";
+        allow-nether = false;
 
         # Mixed premium + non-premium players (protected by Tailscale private network)
         online-mode = false;
