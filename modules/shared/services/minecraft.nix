@@ -46,9 +46,10 @@ in
       package = pkgs.fabricServers.fabric-1_20_1;
       jvmOpts = aikarFlags;
 
-      # Declarative server-side mods (client-only mods excluded)
+      # Declarative server-side mods and datapacks (client-only mods excluded)
       symlinks = {
         mods = serverMods;
+        "world/datapacks/mc_airdrops" = ../../../datapacks/mc_airdrops;
       };
 
       serverProperties = {
