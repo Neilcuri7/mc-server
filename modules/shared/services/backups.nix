@@ -37,6 +37,7 @@ let
       }
 
       cleanup() {
+        rm -f "$ARCHIVE.tmp"
         rcon "save-on"
         rcon "say [Backup] Completado."
       }
@@ -49,14 +50,15 @@ let
       sleep 3
 
       echo "[mc-backup] Archiving $WORLD_DIR -> $ARCHIVE"
-      tar --zstd -cf "$ARCHIVE" -C /srv/minecraft/survival world
+      tar --zstd --exclude='world/session.lock' -cf "$ARCHIVE.tmp" -C /srv/minecraft/survival world
+      mv "$ARCHIVE.tmp" "$ARCHIVE"
 
       echo "[mc-backup] Pruning local backups older than $RETENTION_DAYS days..."
       find "$BACKUP_DIR" -type f -name 'world-*.tar.zst' -mtime +"$RETENTION_DAYS" -delete
 
       ${lib.optionalString (cfg.remoteTarget != "") ''
         echo "[mc-backup] Syncing last $RETENTION_DAYS days to ${cfg.remoteTarget}..."
-        rsync -avz --delete \
+        rsync -av --delete \
           -e "ssh -i ${cfg.sshKeyPath} -o BatchMode=yes -o StrictHostKeyChecking=accept-new" \
           "$BACKUP_DIR/" "${cfg.remoteTarget}/"
       ''}
@@ -109,6 +111,8 @@ in
       serviceConfig = {
         Type = "oneshot";
         ExecStart = "${backupScript}/bin/mc-daily-backup";
+        Nice = 19;
+        IOSchedulingClass = "idle";
       };
     };
 

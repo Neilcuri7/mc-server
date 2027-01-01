@@ -15,6 +15,7 @@
     "net.ipv6.conf.default.accept_redirects" = 0;
     "net.ipv4.conf.all.send_redirects" = 0;
     "net.ipv4.tcp_syncookies" = 1;
+    "vm.swappiness" = 10;
   };
 
   # DNS-over-TLS via Quad9 + Cloudflare fallback

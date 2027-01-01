@@ -8,20 +8,19 @@ let
       type == "directory" || lib.hasSuffix ".jar" path;
   };
 
-  # Aikar's G1GC flags tuned for 4G-5G heap on Core i3 + 8 GB DDR3
+  # Aikar's G1GC flags tuned for 3G-4G heap on Core i3 + 8 GB DDR3
   aikarFlags = lib.concatStringsSep " " [
-    "-Xms4G"
-    "-Xmx5G"
+    "-Xms3G"
+    "-Xmx4G"
     "-XX:+UseG1GC"
     "-XX:+ParallelRefProcEnabled"
-    "-XX:MaxGCPauseMillis=200"
+    "-XX:MaxGCPauseMillis=100"
     "-XX:+UnlockExperimentalVMOptions"
     "-XX:+DisableExplicitGC"
-    "-XX:+AlwaysPreTouch"
     "-XX:G1NewSizePercent=30"
     "-XX:G1MaxNewSizePercent=40"
     "-XX:G1HeapRegionSize=8M"
-    "-XX:G1ReservePercent=20"
+    "-XX:G1ReservePercent=10"
     "-XX:G1HeapWastePercent=5"
     "-XX:G1MixedGCCountTarget=4"
     "-XX:InitiatingHeapOccupancyPercent=15"
@@ -66,9 +65,10 @@ in
         white-list = false;
         enforce-whitelist = false;
 
-        # Tuned for Core i3 + Terralith / Towns & Towers / Ice & Fire
-        view-distance = 8;
-        simulation-distance = 6;
+        # Tuned for Core i3 + Zombie Apocalypse (daytime mobs & structures)
+        view-distance = 7;
+        simulation-distance = 4;
+        network-compression-threshold = 512;
         spawn-protection = 0;
 
         # Local-only RCON (password should be managed via sops-nix; never commit secrets)

@@ -7,7 +7,7 @@
   # Headless server optimizations for Core i3 + 8 GB DDR3
   zramSwap = {
     enable = true;
-    memoryPercent = 50;
+    memoryPercent = 25;
   };
 
   nix = {
