@@ -1,0 +1,14 @@
+execute as @a at @s run playsound minecraft:entity.warden.sonic_boom master @s ~ ~ ~ 0.7 0.5
+effect give @a minecraft:darkness 12 0 true
+tellraw @a ["",{"text":"[DIRECTOR] ","color":"dark_red","bold":true},{"text":"¡APAGÓN! ","color":"dark_purple","bold":true},{"text":"Una emboscada se mueve en la oscuridad (Amenaza ","color":"red"},{"score":{"name":"#director","objective":"mc_dir_tier"},"color":"gold","bold":true},{"text":"/4)...","color":"red"}]
+
+execute at @r run summon minecraft:zombie ~12 ~1 ~8 {CustomName:'{"text":"Acechador","color":"dark_purple"}',Tags:["mc_dir_scaled"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.34d}]}
+execute at @r run summon minecraft:zombie ~-12 ~1 ~8 {CustomName:'{"text":"Acechador","color":"dark_purple"}',Tags:["mc_dir_scaled"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.34d}]}
+execute at @r run summon minecraft:zombie ~8 ~1 ~-12 {CustomName:'{"text":"Acechador","color":"dark_purple"}',Tags:["mc_dir_scaled"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.34d}]}
+execute at @r run summon minecraft:zombie ~-8 ~1 ~-12 {CustomName:'{"text":"Acechador","color":"dark_purple"}',Tags:["mc_dir_scaled"],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.34d}]}
+
+execute if score #director mc_dir_tier matches 2.. at @r run summon minecraft:zombie ~14 ~1 ~0 {CustomName:'{"text":"Acechador Brutal","color":"dark_purple","bold":true}',Tags:["mc_dir_scaled"],ActiveEffects:[{Id:11b,Amplifier:0b,Duration:12000,ShowParticles:0b}],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.35d},{Name:"minecraft:generic.attack_damage",Base:7.0d}]}
+execute if score #director mc_dir_tier matches 2.. at @r run summon minecraft:zombie ~-14 ~1 ~0 {CustomName:'{"text":"Acechador Brutal","color":"dark_purple","bold":true}',Tags:["mc_dir_scaled"],ActiveEffects:[{Id:11b,Amplifier:0b,Duration:12000,ShowParticles:0b}],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.35d},{Name:"minecraft:generic.attack_damage",Base:7.0d}]}
+
+execute if score #director mc_dir_tier matches 3.. at @r run summon minecraft:zombie ~0 ~1 ~14 {CustomName:'{"text":"Acechador Apex","color":"dark_red","bold":true}',Tags:["mc_dir_scaled"],ActiveEffects:[{Id:11b,Amplifier:0b,Duration:12000,ShowParticles:0b},{Id:5b,Amplifier:0b,Duration:12000,ShowParticles:0b}],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.36d},{Name:"minecraft:generic.attack_damage",Base:9.0d}]}
+execute if score #director mc_dir_tier matches 3.. at @r run summon minecraft:zombie ~0 ~1 ~-14 {CustomName:'{"text":"Acechador Apex","color":"dark_red","bold":true}',Tags:["mc_dir_scaled"],ActiveEffects:[{Id:11b,Amplifier:0b,Duration:12000,ShowParticles:0b},{Id:5b,Amplifier:0b,Duration:12000,ShowParticles:0b}],Attributes:[{Name:"minecraft:generic.movement_speed",Base:0.36d},{Name:"minecraft:generic.attack_damage",Base:9.0d}]}
