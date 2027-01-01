@@ -56,7 +56,7 @@ in
         server-port = 25565;
         motd = "Zombie Apocalypse 1.20.1 Fabric - Self-Hosted NixOS";
         max-players = 10;
-        difficulty = "normal";
+        difficulty = "hard";
         gamemode = "survival";
         allow-nether = false;
 

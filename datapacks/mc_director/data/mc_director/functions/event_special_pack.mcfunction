@@ -1,0 +1,13 @@
+execute as @a at @s run playsound minecraft:entity.zombie_villager.cure master @s ~ ~ ~ 0.9 0.6
+tellraw @a ["",{"text":"[DIRECTOR] ","color":"dark_red","bold":true},{"text":"¡INFECTADOS ESPECIALES! ","color":"green","bold":true},{"text":"BOOMER, SPITTER y WITCH han aparecido cerca (Amenaza ","color":"yellow"},{"score":{"name":"#director","objective":"mc_dir_tier"},"color":"gold","bold":true},{"text":"/5).","color":"yellow"}]
+
+# BOOMER (lime armor, slow, explodes with blindness + nausea + 5 runners when close)
+execute at @r run summon minecraft:zombie ~14 ~1 ~6 {CustomName:'{"text":"BOOMER","color":"green","bold":true}',CustomNameVisible:1b,PersistenceRequired:1b,Tags:["mc_dir_scaled","mc_boomer"],Attributes:[{Name:"minecraft:generic.max_health",Base:45.0d},{Name:"minecraft:generic.movement_speed",Base:0.20d},{Name:"minecraft:generic.knockback_resistance",Base:0.6d}],Health:45.0f,ArmorItems:[{id:"minecraft:leather_boots",Count:1b,tag:{display:{color:65280}}},{id:"minecraft:leather_leggings",Count:1b,tag:{display:{color:65280}}},{id:"minecraft:leather_chestplate",Count:1b,tag:{display:{color:65280}}},{id:"minecraft:leather_helmet",Count:1b,tag:{display:{color:65280}}}],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f]}
+
+# SPITTER (yellow-green armor, drops toxic acid pools under nearby players)
+execute at @r run summon minecraft:zombie ~-16 ~1 ~8 {CustomName:'{"text":"SPITTER","color":"yellow","bold":true}',CustomNameVisible:1b,PersistenceRequired:1b,Tags:["mc_dir_scaled","mc_spitter"],Attributes:[{Name:"minecraft:generic.max_health",Base:35.0d},{Name:"minecraft:generic.movement_speed",Base:0.25d}],Health:35.0f,ArmorItems:[{id:"minecraft:leather_boots",Count:1b,tag:{display:{color:11138560}}},{id:"minecraft:leather_leggings",Count:1b,tag:{display:{color:11138560}}},{id:"minecraft:leather_chestplate",Count:1b,tag:{display:{color:11138560}}},{id:"minecraft:leather_helmet",Count:1b,tag:{display:{color:11138560}}}],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f]}
+
+# WITCH (fast, Strength III, lethal melee - forces PlayerRevive + Carry On!)
+execute at @r run summon minecraft:zombie ~0 ~1 ~-18 {CustomName:'{"text":"WITCH","color":"light_purple","bold":true}',CustomNameVisible:1b,PersistenceRequired:1b,Tags:["mc_dir_scaled","mc_witch"],ActiveEffects:[{Id:5b,Amplifier:2b,Duration:12000,ShowParticles:0b},{Id:1b,Amplifier:1b,Duration:12000,ShowParticles:0b}],Attributes:[{Name:"minecraft:generic.max_health",Base:65.0d},{Name:"minecraft:generic.movement_speed",Base:0.30d},{Name:"minecraft:generic.attack_damage",Base:8.0d}],Health:65.0f,ArmorItems:[{},{},{},{id:"minecraft:leather_helmet",Count:1b,tag:{display:{color:16711935}}}],ArmorDropChances:[0.0f,0.0f,0.0f,0.0f]}
+
+schedule function mc_director:specials_tick 40t replace
