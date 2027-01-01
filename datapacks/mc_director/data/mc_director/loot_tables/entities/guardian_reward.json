@@ -1,0 +1,57 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "pointblank:ammo9mm",
+          "weight": 20,
+          "functions": [{ "function": "minecraft:set_count", "count": { "min": 16, "max": 32 } }]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pointblank:ammo12gauge",
+          "weight": 18,
+          "functions": [{ "function": "minecraft:set_count", "count": { "min": 8, "max": 16 } }]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pointblank:ammo556",
+          "weight": 16,
+          "functions": [{ "function": "minecraft:set_count", "count": { "min": 16, "max": 32 } }]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pointblank:ammo762",
+          "weight": 14,
+          "functions": [{ "function": "minecraft:set_count", "count": { "min": 16, "max": 28 } }]
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "pointblank:grenade",
+          "weight": 16,
+          "functions": [{ "function": "minecraft:set_count", "count": { "min": 2, "max": 3 } }]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "weight": 12,
+          "functions": [{ "function": "minecraft:set_count", "count": { "min": 2, "max": 4 } }]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "weight": 14,
+          "functions": [{ "function": "minecraft:set_count", "count": { "min": 1, "max": 2 } }]
+        }
+      ]
+    }
+  ]
+}

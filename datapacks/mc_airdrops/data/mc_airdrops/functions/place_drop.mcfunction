@@ -12,4 +12,6 @@ execute as @a at @s run playsound minecraft:block.bell.use master @s ~ ~ ~ 1.0 0
 
 tellraw @a ["",{"text":"[AIRDROP] ","color":"gold","bold":true},{"text":"¡Caja de suministros caída en ","color":"yellow"},{"text":"X: ","color":"gray"},{"score":{"name":"#airdrop","objective":"mc_ad_x"},"color":"aqua","bold":true},{"text":"  Y: ","color":"gray"},{"score":{"name":"#airdrop","objective":"mc_ad_y"},"color":"aqua","bold":true},{"text":"  Z: ","color":"gray"},{"score":{"name":"#airdrop","objective":"mc_ad_z"},"color":"aqua","bold":true},{"text":"!","color":"yellow"}]
 
+execute at @s run function mc_director:spawn_airdrop_guardian
+
 kill @s

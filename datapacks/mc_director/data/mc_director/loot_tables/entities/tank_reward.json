@@ -1,0 +1,69 @@
+{
+  "type": "minecraft:entity",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        { "type": "minecraft:item", "name": "pointblank:ak47", "weight": 14 },
+        { "type": "minecraft:item", "name": "pointblank:m4a1", "weight": 14 },
+        { "type": "minecraft:item", "name": "pointblank:scarl", "weight": 12 },
+        { "type": "minecraft:item", "name": "pointblank:hk416", "weight": 12 },
+        { "type": "minecraft:item", "name": "pointblank:spas12", "weight": 12 },
+        { "type": "minecraft:item", "name": "pointblank:mk14ebr", "weight": 8 },
+        { "type": "minecraft:item", "name": "pointblank:deserteagle", "weight": 10 }
+      ]
+    },
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "pointblank:ammo556",
+          "weight": 18,
+          "functions": [{ "function": "minecraft:set_count", "count": { "min": 32, "max": 64 } }]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pointblank:ammo762",
+          "weight": 18,
+          "functions": [{ "function": "minecraft:set_count", "count": { "min": 32, "max": 64 } }]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pointblank:ammo12gauge",
+          "weight": 14,
+          "functions": [{ "function": "minecraft:set_count", "count": { "min": 16, "max": 32 } }]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pointblank:ammo762x51",
+          "weight": 10,
+          "functions": [{ "function": "minecraft:set_count", "count": { "min": 16, "max": 32 } }]
+        }
+      ]
+    },
+    {
+      "rolls": 2,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:diamond",
+          "weight": 14,
+          "functions": [{ "function": "minecraft:set_count", "count": { "min": 4, "max": 8 } }]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:golden_apple",
+          "weight": 16,
+          "functions": [{ "function": "minecraft:set_count", "count": { "min": 2, "max": 4 } }]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "pointblank:grenade",
+          "weight": 12,
+          "functions": [{ "function": "minecraft:set_count", "count": { "min": 3, "max": 5 } }]
+        }
+      ]
+    }
+  ]
+}

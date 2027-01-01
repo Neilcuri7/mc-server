@@ -49,6 +49,7 @@ in
       symlinks = {
         mods = serverMods;
         "world/datapacks/mc_airdrops" = ../../../datapacks/mc_airdrops;
+        "world/datapacks/mc_director" = ../../../datapacks/mc_director;
       };
 
       serverProperties = {
