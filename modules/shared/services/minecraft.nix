@@ -58,10 +58,10 @@ in
         difficulty = "normal";
         gamemode = "survival";
 
-        # Mixed premium + non-premium players (safe because Tailscale-only + whitelist)
+        # Mixed premium + non-premium players (protected by Tailscale private network)
         online-mode = false;
-        white-list = true;
-        enforce-whitelist = true;
+        white-list = false;
+        enforce-whitelist = false;
 
         # Tuned for Core i3 + Terralith / Towns & Towers / Ice & Fire
         view-distance = 8;
